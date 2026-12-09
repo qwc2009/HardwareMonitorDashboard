@@ -1,5 +1,8 @@
 # HardwareMonitorDashboard — Windows 11 玻璃质感硬件监控仪表盘
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/)
+
 一个使用 **C# + WPF + .NET 10** 编写的 Windows 桌面硬件监控面板。界面为高透明度玻璃风格，
 **零第三方 NuGet 依赖**，所有监控数据均通过 Windows 系统 API 直接读取，不使用任何模拟数据。
 
@@ -180,3 +183,45 @@ GlassMonitor/
    这是玻璃材质的物理特性；若需要绝对稳定，可把卡片改为完全不透明。
 4. `DWMSBT_TRANSIENTWINDOW` 需要 Windows 11 22H2 (22621) 以上；更早系统会自动退回 Mica。
 5. 进程列表、驱动级传感器、FPS 属于后续阶段。
+
+## 第三方依赖与许可证兼容性
+
+本项目**不包含任何第三方源代码或二进制库**，因此与 GPL-3.0 完全兼容：
+
+| 类别 | 情况 | 许可证影响 |
+|---|---|---|
+| NuGet 包 | 无（`.csproj` 中无任何 `PackageReference`） | 无 |
+| 项目引用 | 无 | 无 |
+| vendored 代码 | 无（无 vendor / third_party / lib 目录） | 无 |
+| Windows 系统 DLL | `kernel32`、`user32`、`dwmapi`、`powrprof`、`pdh`、`dxva2` | 随 Windows 提供，仅运行时调用，不再分发 |
+| `nvml.dll` | NVIDIA 显卡驱动组件 | 由 NVIDIA 驱动安装，本仓库不再分发，仅运行时 P/Invoke 调用；受 NVIDIA 驱动许可约束，与本项目 GPL 授权不冲突 |
+| 字体 | Segoe UI / Segoe Fluent Icons | Windows 系统字体，不随仓库分发 |
+
+所有被调用的原生库均通过 P/Invoke 在运行时动态加载，源码中不链接、不打包任何第三方二进制。
+
+## 许可证
+
+本项目采用 **GNU General Public License v3.0（GPL-3.0）** 开源。
+
+- 许可证全文：[LICENSE](LICENSE)
+- 官方许可证页面：<https://www.gnu.org/licenses/gpl-3.0.html>
+
+```
+HardwareMonitorDashboard — Windows 11 玻璃质感硬件监控仪表盘
+Copyright (C) 2026 qwc2009
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+```
+
+GPL-3.0 允许你自由使用、修改和分发本程序，但分发衍生作品时**必须以相同许可证（GPL-3.0）开源**，并保留上述版权声明。若需闭源商业使用，需另行获得版权持有人授权。
