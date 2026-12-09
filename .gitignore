@@ -1,0 +1,33 @@
+# 编译产物
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+
+# Visual Studio / Rider 用户设置
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# 生成/缓存
+*.pdb
+*.cache
+*.log
+*.tmp
+*.bak
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 发布产物
+publish/
+*.zip
